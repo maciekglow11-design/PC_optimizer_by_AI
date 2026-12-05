@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>PC Optimizer + Borrowed GPU</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="logo">
+      <div class="logo-mark">⚡</div>
+      <span class="logo-text">PC<span>Optimizer</span></span>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span class="txt" data-i18n="nav_dashboard">Panel</span>
+      </button>
+      <button class="nav-btn" data-tab="turbo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        <span class="txt" data-i18n="nav_turbo">Tryb Turbo</span>
+      </button>
+      <button class="nav-btn" data-tab="opt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>
+        <span class="txt" data-i18n="nav_opt">Optymalizacje</span>
+      </button>
+      <button class="nav-btn" data-tab="doctor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span class="txt" data-i18n="nav_doctor">Doctor</span>
+      </button>
+      <button class="nav-btn" data-tab="intel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+        <span class="txt" data-i18n="nav_intel">Inteligencja</span>
+      </button>
+      <button class="nav-btn" data-tab="gpu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 6 19h11.5z"/><path d="M12 12v7M9 16l3 3 3-3"/></svg>
+        <span class="txt" data-i18n="nav_gpu">GPU Cloud</span>
+      </button>
+      <button class="nav-btn" data-tab="emu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+        <span class="txt" data-i18n="nav_emu">Emulator GPU</span>
+      </button>
+      <button class="nav-btn" data-tab="beast">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/></svg>
+        <span class="txt" data-i18n="nav_beast">Beast Engine</span>
+      </button>
+      <button class="nav-btn" data-tab="tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/><circle cx="17" cy="7" r="1.5"/></svg>
+        <span class="txt" data-i18n="nav_tools">Narzędzia</span>
+      </button>
+      <button class="nav-btn" data-tab="log">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span class="txt" data-i18n="nav_log">Logi</span>
+      </button>
+    </nav>
+    <div style="display:flex;gap:6px;margin-top:auto">
+      <button id="langToggle" class="btn" style="flex:1;font-size:11.5px">🌐 English</button>
+    </div>
+    <div class="sidebar-foot" id="adminBadge">sprawdzanie…</div>
+  </aside>
+
+  <main id="content">
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard" class="tab active">
+      <h1 data-i18n="appTitle">PC Optimizer</h1>
+      <div id="sysCards" class="cards"></div>
+      <h2 data-i18n="gpuStatusTitle">Status GPU</h2>
+      <div id="gpuSummary" class="cards"></div>
+      <h2 data-i18n="recTitle">Rekomendacje</h2>
+      <div id="recoList" class="reco"></div>
+    </section>
+
+    <!-- TURBO -->
+    <section id="tab-turbo" class="tab">
+      <h1 data-i18n="turboTitle">Tryb Turbo</h1>
+      <div class="gpu-grid">
+        <div class="panel" style="border-color:rgba(248,113,113,.35)">
+          <h3 data-i18n="turboBeast">Bestia</h3>
+          <p class="hint" data-i18n="turboBeastDesc"></p>
+          <div class="btn-row"><button id="btnBeast" class="btn primary">🐺</button></div>
+        </div>
+        <div class="panel" style="border-color:rgba(52,211,153,.35)">
+          <h3 data-i18n="turboEco">Oszczędny</h3>
+          <p class="hint" data-i18n="turboEcoDesc"></p>
+          <div class="btn-row"><button id="btnEco" class="btn">🍃</button></div>
+        </div>
+      </div>
+      <h2 data-i18n="turboProcs">Zarządzanie procesami</h2>
+      <p class="hint" data-i18n="turboProcsDesc" style="margin-bottom:10px"></p>
+      <div class="opt-actions" style="margin-bottom:10px">
+        <button id="btnRefreshProcs" class="btn">↻</button>
+      </div>
+      <div id="procTable" class="table-wrap"></div>
+      <h2 data-i18n="turboLog">Dziennik turbo</h2>
+      <div id="turboLog" class="console"></div>
+    </section>
+
+    <!-- OPTYMALIZACJE -->
+    <section id="tab-opt" class="tab">
+      <div class="opt-header">
+        <h1 data-i18n="optTitle">Optymalizacje systemu</h1>
+        <div class="opt-actions">
+          <input id="optSearch" class="opt-search" type="search" data-i18n-ph="optSearchPh">
+          <button id="btnSafeAll" class="btn primary" data-i18n="optSafeAll">▶ Bezpieczny zestaw</button>
+          <button id="btnRefreshOpt" class="btn" data-i18n="optRefresh">↻</button>
+        </div>
+      </div>
+      <div id="optCategories"></div>
+      <div id="optLog" class="console"></div>
+    </section>
+
+    <!-- GPU CLOUD -->
+    <section id="tab-gpu" class="tab">
+      <h1 data-i18n="gpuTitle">GPU Cloud</h1>
+      <div class="gpu-grid">
+        <div class="panel">
+          <h3 data-i18n="gpuKeys">Klucze API</h3>
+          <label data-i18n="gpuRunpodKey">RunPod API key</label>
+          <input id="rkRunpod" type="password" placeholder="rp_...">
+          <label data-i18n="gpuVastKey">Vast.ai API key</label>
+          <input id="rkVast" type="password" placeholder="...">
+          <div class="btn-row"><button id="btnSaveKeys" class="btn primary" data-i18n="gpuSaveKeys">Zapisz klucze</button></div>
+          <p class="hint" data-i18n="gpuKeysHint"></p>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="gpuRent">Wynajmij instancję</h3>
+          <div class="form-row">
+            <div>
+              <label data-i18n="gpuProvider">Provider</label>
+              <select id="rentProvider"><option value="runpod">RunPod</option><option value="vast">Vast.ai</option></select>
+            </div>
+            <div>
+              <label data-i18n="gpuWorkload">Obciążenie</label>
+              <select id="rentWorkload">
+                <option value="ollama">LLM / Ollama</option>
+                <option value="comfyui">ComfyUI</option>
+                <option value="pytorch">PyTorch</option>
+                <option value="blender">Blender / 3D</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>GPU</label>
+              <input id="rentGpu" value="NVIDIA GeForce RTX 5090" list="gpuList">
+              <datalist id="gpuList">
+                <option>NVIDIA GeForce RTX 5090</option>
+                <option>NVIDIA GeForce RTX 4090</option>
+                <option>NVIDIA RTX A6000</option>
+                <option>NVIDIA L40S</option>
+                <option>NVIDIA RTX 3090</option>
+              </datalist>
+            </div>
+            <div>
+              <label data-i18n="gpuDisk">Dysk GB</label>
+              <input id="rentDisk" type="number" value="50" min="20" max="500">
+            </div>
+          </div>
+          <div class="btn-row"><button id="btnRent" class="btn primary">🚀</button></div>
+          <p class="hint" data-i18n="gpuRentHint"></p>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="gpuCostTitle">Strażnik kosztów</h3>
+          <label data-i18n="gpuBudget">Limit dzienny (USD)</label>
+          <input id="cfgBudget" type="number" step="0.5" value="5" min="0">
+          <label data-i18n="gpuIdle">Auto-wyłącz po bezczynności (min)</label>
+          <input id="cfgIdle" type="number" value="15" min="1">
+          <label class="check"><input id="cfgAutoDestroy" type="checkbox" checked> <span data-i18n="gpuAutoDestroy">Niszcz bezczynne instancje</span></label>
+          <div class="btn-row"><button id="btnSaveCost" class="btn" data-i18n="gpuSave">Zapisz</button></div>
+          <div id="costSummary" class="cost-summary"></div>
+        </div>
+      </div>
+      <h2 data-i18n="gpuInstTitle">Aktywne instancje</h2>
+      <div id="instances" class="table-wrap"></div>
+      <h2 data-i18n="gpuCostTitle2">Historia kosztów</h2>
+      <div id="costLog" class="table-wrap"></div>
+    </section>
+
+    <!-- EMULATOR GPU -->
+    <section id="tab-emu" class="tab">
+      <h1 data-i18n="emuTitle">Emulator GPU</h1>
+      <p class="hint" style="margin-bottom:18px" data-i18n="emuHint"></p>
+      <div class="gpu-grid">
+        <div class="panel">
+          <h3 data-i18n="emuConfig">Konfiguracja proxy</h3>
+          <label data-i18n="emuPort">Port lokalny</label>
+          <input id="emuPort" type="number" value="11435" min="1024" max="65535">
+          <label data-i18n="emuRemote">URL zdalnego Ollama</label>
+          <input id="emuRemote" placeholder="http://1.2.3.4:11434">
+          <div class="btn-row">
+            <button id="btnEmuStart" class="btn primary" data-i18n="emuStart">▶ Start</button>
+            <button id="btnEmuStop" class="btn" data-i18n="emuStop">■ Stop</button>
+            <button id="btnEmuTest" class="btn" data-i18n="emuTest">Test</button>
+          </div>
+          <div id="emuStatus" class="status-box">—</div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="emuHow">Jak tego używać</h3>
+          <ol class="steps">
+            <li data-i18n="emuStep1"></li>
+            <li data-i18n="emuStep2"></li>
+            <li data-i18n="emuStep3"></li>
+            <li><span data-i18n="emuStep4b"></span> <code>http://127.0.0.1:<span id="emuPortEcho">11435</span></code></li>
+          </ol>
+          <h4 data-i18n="emuRouter">Router zadań</h4>
+          <div id="routerInfo" class="reco"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAST ENGINE -->
+    <section id="tab-beast" class="tab">
+      <h1 data-i18n="beastTitle">Beast Engine</h1>
+      <p class="hint" style="margin-bottom:18px" data-i18n="beastSub"></p>
+
+      <div class="cards" id="beastCards" style="margin-bottom:20px"></div>
+
+      <div class="gpu-grid">
+        <div class="panel">
+          <h3 data-i18n="beastPeers">Wykryte komputery</h3>
+          <div class="btn-row">
+            <button id="btnBeastPing" class="btn">📡 <span data-i18n="beastPing">Ping</span></button>
+            <label class="check" style="margin:0"><input id="chkShare" type="checkbox"> <span data-i18n="beastShare">Udostępniaj moją moc</span></label>
+          </div>
+          <p class="hint" data-i18n="beastShareHint"></p>
+          <div id="peerList" style="margin-top:12px"></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="beastToken">Token mesh</h3>
+          <label data-i18n="beastToken">Token</label>
+          <input id="beastToken" readonly>
+          <button id="btnCopyToken" class="btn" style="margin-top:8px">📋 Copy</button>
+          <label data-i18n="beastApiPort">Port API</label>
+          <input id="beastApiPort" readonly>
+          <p class="hint" data-i18n="beastHint"></p>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="beastBalance">Kredyty BEAST</h3>
+          <div class="cost-summary">
+            <div class="big" id="beastBalance">0</div>
+            <div style="color:var(--muted)"><span data-i18n="beastEarned">Earned</span>: <span id="beastEarned">0</span> · <span data-i18n="beastSpent">Spent</span>: <span id="beastSpent">0</span></div>
+          </div>
+          <label data-i18n="beastRateE">Earn rate</label>
+          <input id="rateEarn" type="number" step="0.1" value="0.5">
+          <label data-i18n="beastRateS">Spend rate</label>
+          <input id="rateSpend" type="number" step="0.1" value="0.8">
+          <div class="btn-row"><button id="btnSaveRates" class="btn">Zapisz stawki</button></div>
+          <h4 data-i18n="beastLedger">Historia</h4>
+          <div id="beastLedger" class="table-wrap" style="max-height:180px;overflow-y:auto"></div>
+        </div>
+      </div>
+
+      <h2 data-i18n="beastSched">Test schedulera</h2>
+      <div class="panel">
+        <div class="form-row">
+          <div>
+            <label data-i18n="beastWorkload">Typ zadania</label>
+            <select id="schedWorkload">
+              <option value="llm">LLM / inference</option>
+              <option value="image_gen">Generowanie obrazów</option>
+              <option value="render3d">Render 3D</option>
+              <option value="video">Wideo / encoding</option>
+              <option value="batch">Batch / parallel</option>
+              <option value="game">Gra (streaming)</option>
+              <option value="cad">CAD</option>
+              <option value="office">Office / local</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="beastEstMin">Szac. czas (min)</label>
+            <input id="schedMinutes" type="number" value="60" min="1">
+          </div>
+          <div style="align-self:end">
+            <button id="btnSchedule" class="btn primary" data-i18n="beastRun">Uruchom analizę</button>
+          </div>
+        </div>
+        <div id="schedResult" style="margin-top:14px"></div>
+      </div>
+
+      <h2 data-i18n="beastGuardTitle">Beast Guard</h2>
+      <div class="panel">
+        <div class="form-row">
+          <label class="check"><input id="gEnabled" type="checkbox" checked> <span data-i18n="beastGuardOn">Strażnik włączony</span></label>
+          <label class="check"><input id="gKill" type="checkbox"> <span data-i18n="beastKillSwitch">KILL SWITCH</span></label>
+          <label class="check"><input id="gAuth" type="checkbox" checked> <span data-i18n="beastRequireAuth">Wymagaj tokenu</span></label>
+        </div>
+        <div class="form-row">
+          <div>
+            <label data-i18n="beastMaxPayload">Max payload (MB)</label>
+            <input id="gMaxPayload" type="number" value="2048">
+          </div>
+          <div>
+            <label data-i18n="beastMaxRemote">Max remote tasks</label>
+            <input id="gMaxRemote" type="number" value="3">
+          </div>
+        </div>
+        <label data-i18n="beastAllowed">Allowed outbound</label>
+        <input id="gAllowed" value="llm,image_gen,batch,render3d,video">
+        <label data-i18n="beastBlocked">Blocked (local only)</label>
+        <input id="gBlocked" value="game,cad,office">
+        <div class="btn-row"><button id="btnSaveGuard" class="btn primary" data-i18n="beastSaveGuard">Zapisz Guard</button></div>
+        <h4 data-i18n="beastAudit">Audit log</h4>
+        <div id="guardAudit" class="status-box" style="max-height:140px;overflow-y:auto"></div>
+      </div>
+    </section>
+
+    <!-- DOCTOR -->
+    <section id="tab-doctor" class="tab">
+      <div class="opt-header">
+        <h1 data-i18n="docTitle">Hardware Doctor</h1>
+        <button id="btnDoctorScan" class="btn primary" data-i18n="docScan">Skanuj</button>
+      </div>
+      <div id="doctorScore" class="cards" style="margin-bottom:16px"></div>
+      <div id="doctorIssues" class="reco" style="margin-bottom:20px"></div>
+      <div class="gpu-grid">
+        <div class="panel"><h3 data-i18n="docCpu">CPU</h3><div id="docCpu" class="status-box">—</div></div>
+        <div class="panel"><h3 data-i18n="docRam">RAM</h3><div id="docRam" class="status-box">—</div></div>
+        <div class="panel"><h3 data-i18n="docGpu">GPU</h3><div id="docGpu" class="status-box">—</div></div>
+        <div class="panel"><h3 data-i18n="docTemps">Temperatury</h3><div id="docTemps" class="status-box">—</div></div>
+        <div class="panel"><h3 data-i18n="docDisks">Dyski</h3><div id="docDisks" class="status-box">—</div></div>
+        <div class="panel"><h3 data-i18n="docNet">Sieć</h3><div id="docNet" class="status-box">—</div></div>
+      </div>
+    </section>
+
+    <!-- INTELIGENCJA -->
+    <section id="tab-intel" class="tab">
+      <h1 data-i18n="intTitle">Inteligencja systemu</h1>
+      <div class="gpu-grid">
+        <div class="panel">
+          <h3 data-i18n="intAuto">Autopilot</h3>
+          <p class="hint" data-i18n="intAutoDesc"></p>
+          <label class="check"><input id="apEnabled" type="checkbox"> <span data-i18n="intAutoEnable">Włącz</span></label>
+          <label data-i18n="intAutoLevel">Poziom</label>
+          <select id="apLevel">
+            <option value="manual" data-i18n="intAutoManual">Ręczny</option>
+            <option value="smart" data-i18n="intAutoSmart">Inteligentny</option>
+            <option value="advanced" data-i18n="intAutoAdv">Zaawansowany</option>
+          </select>
+          <div class="btn-row"><button id="btnApScan" class="btn primary" data-i18n="intAutoScan">Skanuj</button><button id="btnApSave" class="btn">Zapisz</button></div>
+          <h4 data-i18n="intAutoRecs">Rekomendacje</h4>
+          <div id="apRecs" class="reco"></div>
+          <h4 data-i18n="intAutoRules">Reguły</h4>
+          <div id="apRules" class="check-list"></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="intGameMode">Smart Game Mode</h3>
+          <p class="hint" data-i18n="intGameModeDesc"></p>
+          <label class="check"><input id="gmEnabled" type="checkbox"> <span data-i18n="intGameEnable">Włącz</span></label>
+          <label data-i18n="intGameActive">Status</label>
+          <div id="gmStatus" class="status-box">—</div>
+          <label data-i18n="intGameCustom">Własne wzorce</label>
+          <input id="gmCustom" placeholder="np. mygame.exe, launcher">
+          <div class="btn-row"><button id="btnGmSave" class="btn">Zapisz</button></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="intPower">Power Intelligence</h3>
+          <p class="hint" data-i18n="intPowerDesc"></p>
+          <div class="btn-row" style="flex-wrap:wrap">
+            <button class="btn" onclick="powerProfile('gaming')">🎮</button>
+            <button class="btn" onclick="powerProfile('performance')">⚡</button>
+            <button class="btn" onclick="powerProfile('balanced')">⚖️</button>
+            <button class="btn" onclick="powerProfile('eco')">🍃</button>
+            <button class="btn" onclick="powerProfile('silent')">🤫</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="intStartup">Startup Intelligence</h3>
+          <p class="hint" data-i18n="intStartupDesc"></p>
+          <button id="btnStartupList" class="btn">📋 <span data-i18n="intStartupList">Lista</span></button>
+          <div id="startupList" style="margin-top:10px;max-height:300px;overflow-y:auto"></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="intDisk">Disk Intelligence</h3>
+          <p class="hint" data-i18n="intDiskDesc"></p>
+          <button id="btnDiskAnalyze" class="btn primary">💾 <span data-i18n="intDiskAnalyze">Analizuj</span></button>
+          <div id="diskResult" style="margin-top:10px"></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="intNet">Network Booster</h3>
+          <p class="hint" data-i18n="intNetDesc"></p>
+          <button id="btnNetTest" class="btn primary">🌐 <span data-i18n="intNetTest">Test</span></button>
+          <div id="netResult" style="margin-top:10px"></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="intDrivers">Driver Intelligence</h3>
+          <p class="hint" data-i18n="intDriversDesc"></p>
+          <button id="btnDriversScan" class="btn">🔧 <span data-i18n="intDriversScan">Skanuj</span></button>
+          <div id="driversResult" style="margin-top:10px"></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="intPrivacy">Privacy & Security</h3>
+          <p class="hint" data-i18n="intPrivacyDesc"></p>
+          <div id="privacyScore" class="cost-summary"></div>
+          <div id="privacyIssues" class="reco"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARZĘDZIA -->
+    <section id="tab-tools" class="tab">
+      <h1 data-i18n="toolsTitle">Narzędzia</h1>
+      <div class="gpu-grid">
+        <div class="panel">
+          <h3 data-i18n="toolsAi">BEAST AI</h3>
+          <p class="hint" data-i18n="toolsAiDesc"></p>
+          <button id="btnBeastAi" class="btn primary" style="font-size:15px;padding:12px 20px">🧠</button>
+          <div id="aiResult" style="margin-top:14px"></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="toolsBench">Benchmark Lab</h3>
+          <p class="hint" data-i18n="toolsBenchDesc"></p>
+          <div class="btn-row">
+            <button id="btnBenchRun" class="btn primary">▶</button>
+            <button id="btnBenchCompare" class="btn">⇄</button>
+          </div>
+          <div id="benchResult" style="margin-top:12px"></div>
+          <div id="benchHistory" style="margin-top:10px"></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="toolsRescue">Rescue Center</h3>
+          <p class="hint" data-i18n="toolsRescueDesc"></p>
+          <div class="btn-row" style="flex-wrap:wrap">
+            <button id="btnRescueBackup" class="btn primary">💾</button>
+            <button id="btnRescuePoint" class="btn">↩️</button>
+            <button id="btnRescueReport" class="btn">📊</button>
+          </div>
+          <h4 data-i18n="toolsRescueApplied">Zastosowane tweaki</h4>
+          <div id="rescueApplied" style="max-height:160px;overflow-y:auto"></div>
+          <h4 data-i18n="toolsRescueList">Backupy</h4>
+          <div id="rescueBackups" style="max-height:140px;overflow-y:auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGI -->
+    <section id="tab-log" class="tab">
+      <h1 data-i18n="logTitle">Logi</h1>
+      <div class="opt-actions" style="margin-bottom:14px">
+        <button id="btnRefreshLog" class="btn" data-i18n="logRefresh">↻ Odśwież</button>
+        <button id="btnClearLogView" class="btn" data-i18n="logClear">Wyczyść widok</button>
+      </div>
+      <pre id="logView" class="console tall"></pre>
+    </section>
+  </main>
+</div>
+<div id="toasts"></div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

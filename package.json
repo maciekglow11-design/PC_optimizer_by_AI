@@ -1,0 +1,28 @@
+{
+  "name": "pc-optimizer",
+  "version": "1.0.0",
+  "description": "PC Optimizer + Borrowed GPU broker for Windows laptops",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.local.pcoptimizer",
+    "win": {
+      "target": "nsis"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ]
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}
